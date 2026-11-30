@@ -5,6 +5,12 @@ mayor.menor.parche.
 
 [English](CHANGELOG.md) · Español · [日本語](CHANGELOG.ja.md)
 
+## 2.6.2 - 2026-11-30
+### Cambiado
+
+- **Las actualizaciones comprueban la firma del instalador** (`muelle-setup.exe.sig`, con una de las dos claves del
+  autor). Una versión sin ella se sigue comprobando como antes, por su `SHA256SUMS.txt` firmado.
+
 ## 2.6.1 - 2026-11-28
 ### Corregido
 

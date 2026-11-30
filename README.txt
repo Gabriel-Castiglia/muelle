@@ -1,7 +1,7 @@
 Muelle
 ======
 
-Gabriel Castiglia · 28 November 2026 · version 2.6.1 · GPL-2.0-only
+Gabriel Castiglia · 30 November 2026 · version 2.6.2 · GPL-2.0-only
 
 English · Español (README.es.txt) · 日本語 (README.ja.txt)
 
@@ -39,8 +39,8 @@ to get Muelle, all built by scripts\build.ps1 into the dist folder:
   Muelle.exe         The program on its own; it runs without installation from any folder.
 
 Each release also carries this manual in PDF, in English, Spanish and Japanese
-(Muelle-manual-en.pdf, Muelle-manual-es.pdf, Muelle-manual-ja.pdf). The SHA256SUMS.txt file of each
-release lets you check a download first, in PowerShell: Get-FileHash muelle-setup.exe.
+(Muelle-manual-en.pdf, Muelle-manual-es.pdf, Muelle-manual-ja.pdf). Each release carries
+muelle-setup.exe.sig, the author's signature of the setup, which Muelle checks before an update.
 
 The setup program opens a window with a language menu in its top right corner (English first, then
 Spanish and Japanese), and every page changes language at once. It installs Muelle for all users in
@@ -230,12 +230,13 @@ question: Update now, What is new (the release page) or Later.
 
 After "Update now" everything happens by itself:
 
-1.  The SHA256SUMS.txt of the release must carry the author's signature (release.sig, checked
-    against two keys built into Muelle); a release without a valid one is refused and can only be
-    downloaded by hand from its page. Then the setup, muelle-setup.exe, is downloaded to
-    %TEMP%\MuelleUpdate and checked against that SHA256SUMS.txt. A file that does not match is
-    deleted and never run. From that check until the setup has started, Muelle keeps the file open
-    for reading only, so nothing can change, replace or delete it in between.
+1.  The setup, muelle-setup.exe, is downloaded to %TEMP%\MuelleUpdate with the author's signature of
+    it (muelle-setup.exe.sig, checked against two keys built into Muelle) and checked. A file it
+    does not validate is deleted and never run, and a release without a valid signature can only be
+    downloaded by hand from its page. A release made before 2.6.2 is checked through its
+    SHA256SUMS.txt, which must carry the author's signature (release.sig). From that check until the
+    setup has started, Muelle keeps the file open for reading only, so nothing can change, replace
+    or delete it in between.
 2.  Muelle notes how it was started and closes.
 3.  The setup installs in silence, with the language chosen when Muelle was installed; Windows asks
     for administrator rights, as for any installation. It waits for Muelle to be gone, and closes
@@ -300,8 +301,8 @@ With the .NET 10 SDK <https://dotnet.microsoft.com/download> installed:
 The first command builds the program. The second builds everything in dist: the stand-alone
 Muelle.exe, muelle.msi and muelle-setup.exe, and prints their SHA-256 hashes without writing any
 hash file (the sums and the signature of a release are published separately); the WiX Toolset 5 is
-restored automatically as a NuGet package. A release must carry muelle-setup.exe, SHA256SUMS.txt and
-release.sig with these names, since the updates look for them.
+restored automatically as a NuGet package. A release must carry muelle-setup.exe and
+muelle-setup.exe.sig with these names, since the updates look for them.
 
 Muelle.exe --self-test <log> checks the settings file, the stacks, the icons per screen, the lock in
 Settings, what screen readers see of the dock and of the colours, the icons that follow their app,
@@ -309,9 +310,9 @@ the detection of full-screen apps and the update functions (version comparison, 
 signature, the setup held open while it starts, the setup's command line), and writes one line per
 check to the log; its exit code is the number of failures. It works on a throwaway settings folder
 in %TEMP% that it deletes at the end, shows no window and leaves a running Muelle alone. With
---online it also downloads the setup of the latest release and checks it against its SHA256SUMS.txt
-and signature, without running it. The version is set in one place, src\Muelle\Muelle.csproj, and
-the installers and the About window read it from there.
+--online it also downloads the setup of the latest release and checks it against its signature,
+without running it. The version is set in one place, src\Muelle\Muelle.csproj, and the installers
+and the About window read it from there.
 
 scripts\screenshots.ps1 renders the images in docs\images with example apps (from a desktop session:
 over SSH the dock image comes out empty), and scripts/manual.sh (with pandoc and Google Chrome, on

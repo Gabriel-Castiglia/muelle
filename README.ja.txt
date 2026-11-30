@@ -1,7 +1,7 @@
 Muelle
 ======
 
-Gabriel Castiglia · 2026 年 11 月 28 日 · バージョン 2.6.1 · GPL-2.0-only
+Gabriel Castiglia · 2026 年 11 月 30 日 · バージョン 2.6.2 · GPL-2.0-only
 
 English (README.txt) · Español (README.es.txt) · 日本語
 
@@ -39,9 +39,8 @@ Windows に合わせることができ、12 色から色を選べます。複数
   Muelle.exe         プログラム単体。インストールせずに任意のフォルダーから実行できます。
 
 各リリースには、このマニュアルの PDF 版（英語、スペイン語、日本語:
-Muelle-manual-en.pdf、Muelle-manual-es.pdf、Muelle-manual-ja.pdf）も含まれています。各リリースの
-SHA256SUMS.txt で、ダウンロードしたファイルを先に確認できます（PowerShell で
-Get-FileHash muelle-setup.exe）。
+Muelle-manual-en.pdf、Muelle-manual-es.pdf、Muelle-manual-ja.pdf）も含まれています。各リリースには作者によるセットアップの署名
+muelle-setup.exe.sig があり、Muelle は更新の前にそれを確認します。
 
 セットアップを起動すると、右上に言語メニュー（英語、スペイン語、日本語の順）のある画面が開き、選ぶとすべてのページの言語がすぐに切り替わります。Muelle
 はすべてのユーザー向けに C:\Program Files\Muelle
@@ -204,10 +203,11 @@ Muelle は 1 日に 1 回、GitHub に最新リリースを問い合わせます
 
 「今すぐ更新」を選ぶと、あとはすべて自動で進みます。
 
-1.  そのリリースの SHA256SUMS.txt には作者の署名（release.sig。Muelle に組み込まれた 2
-    つの公開鍵で確認します）が付いていなければなりません。有効な署名のないリリースは拒否され、そのページから手動でダウンロードするしかありません。続いてセットアップ
-    muelle-setup.exe が %TEMP%\MuelleUpdate にダウンロードされ、その SHA256SUMS.txt
-    と照合されます。一致しないファイルは削除され、実行されません。照合からセットアップが起動するまで、Muelle
+1.  セットアップ muelle-setup.exe が作者の署名（muelle-setup.exe.sig。Muelle に組み込まれた 2
+    つの公開鍵で確認します）と一緒に %TEMP%\MuelleUpdate
+    にダウンロードされ、確認されます。署名で検証できないファイルは削除され、実行されません。有効な署名のないリリースは、そのページから手動でダウンロードするしかありません。2.6.2
+    より前のリリースは、作者の署名（release.sig）付きの SHA256SUMS.txt
+    で確認します。照合からセットアップが起動するまで、Muelle
     はファイルを読み取り専用で開いたままにするので、その間に変更、置き換え、削除されることはありません。
 2.  Muelle は自分の起動方法を記録して終了します。
 3.  セットアップが、インストール時に選んだ言語で、画面を出さずにインストールします。ほかのインストールと同じく、Windows
@@ -271,16 +271,16 @@ Muelle.exe は自分を置き換えられないので、その場合はリリー
 1 つ目のコマンドはプログラムをビルドします。2 つ目は dist にすべてを作ります。単体の
 Muelle.exe、muelle.msi、muelle-setup.exe を作り、それぞれの SHA-256
 を表示します（ハッシュのファイルは書き出しません。リリースのハッシュと署名は別に公開します）。WiX
-Toolset 5 は NuGet パッケージとして自動で復元されます。リリースには
-muelle-setup.exe、SHA256SUMS.txt、release.sig がこの名前で必要です。更新機能がこれらを探すためです。
+Toolset 5 は NuGet パッケージとして自動で復元されます。リリースには muelle-setup.exe と
+muelle-setup.exe.sig がこの名前で必要です。更新機能がこれらを探すためです。
 
 Muelle.exe --self-test <ログ>
 は、設定ファイル、スタック、画面ごとのアイコン、設定でのロック、ドックと色がスクリーンリーダーからどう見えるか、アプリに追従するアイコン、全画面アプリの検出、更新機能（バージョンの比較、ハッシュ、署名、起動するまで開いたままにするセットアップ、セットアップのコマンドライン）を確認し、確認ごとに
 1 行をログに書きます。終了コードは失敗の数です。%TEMP%
 の使い捨ての設定フォルダーで動いて最後に削除し、ウィンドウは表示せず、実行中の Muelle
 には触れません。--online
-を付けると、最新リリースのセットアップもダウンロードして（実行はせずに）SHA256SUMS.txt
-と署名で確認します。バージョンは src\Muelle\Muelle.csproj の 1
+を付けると、最新リリースのセットアップもダウンロードして（実行はせずに）署名で確認します。バージョンは
+src\Muelle\Muelle.csproj の 1
 か所だけで設定され、インストーラーとバージョン情報画面はそこから読みます。
 
 scripts\screenshots.ps1 はサンプルのアプリで docs\images

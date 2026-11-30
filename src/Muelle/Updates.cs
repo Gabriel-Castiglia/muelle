@@ -31,15 +31,18 @@ internal sealed class Release
     public string Tag = "";
     public string Page = Updates.Page;
     public string SetupUrl, SumsUrl, SigUrl;
-    public bool CanInstall => SetupUrl != null && SumsUrl != null && SigUrl != null;
+    /// <summary>muelle-setup.exe.sig: the author's signature of the setup's own bytes (from 2.6.2).</summary>
+    public string SetupSigUrl;
+    public bool CanInstall => SetupUrl != null && (SetupSigUrl != null || (SumsUrl != null && SigUrl != null));
 }
 
 /// <summary>
 /// Updates that install themselves. Once a day (if the option is on) and on request (About Muelle…, "Check for updates"),
 /// Muelle asks GitHub for its latest release. When it is newer, one question: update now, see what is new, or later.
-/// Then everything happens alone: the release's SHA256SUMS.txt must carry the author's signature (release.sig,
-/// ReleaseSignature.cs: a release without a valid one is never installed), the setup is downloaded and checked
-/// against that SHA256SUMS.txt (a file that does not match is deleted and never run), Muelle notes how it was started and quits,
+/// Then everything happens alone: the setup is downloaded with the author's signature of it (muelle-setup.exe.sig,
+/// ReleaseSignature.cs) and checked; a release made before that is checked through its SHA256SUMS.txt, which must
+/// carry the author's signature (release.sig). A release without a valid signature is never installed, and a file
+/// that does not validate is deleted and never run. Muelle notes how it was started and quits,
 /// and the setup installs in silence, keeping the install options (it reads the language from the installed copy),
 /// waits for this Muelle to be gone, closes any other copy that runs from the install folder, and starts Muelle again
 /// with the same arguments. If something fails, Muelle keeps going (or comes back) and says what happened.
@@ -102,6 +105,7 @@ internal static class Updates
                 var name = a.GetProperty("name").GetString() ?? "";
                 var url = a.GetProperty("browser_download_url").GetString();
                 if (name.Equals(SetupName, StringComparison.OrdinalIgnoreCase)) r.SetupUrl = url;
+                else if (name.Equals(SetupName + ".sig", StringComparison.OrdinalIgnoreCase)) r.SetupSigUrl = url;
                 else if (name.Equals(SumsName, StringComparison.OrdinalIgnoreCase)) r.SumsUrl = url;
                 else if (name.Equals(ReleaseSignature.AssetName, StringComparison.OrdinalIgnoreCase)) r.SigUrl = url;
             }
@@ -188,16 +192,22 @@ internal static class Updates
             using (var http = NewHttp(TimeSpan.FromMinutes(15)))
             {
                 progress(tr("Comprobando la versión nueva…", "Checking the new version…", "新しいバージョンを確認しています…"));
-                // The author's signature of the hashes first (ReleaseSignature.cs): without a valid one nothing is
-                // downloaded or run, so a release put on the page by someone else never installs itself.
-                var signature = await http.GetStringAsync(release.SigUrl);
-                var sums = await http.GetByteArrayAsync(release.SumsUrl);
-                if (!ReleaseSignature.Valid(sums, signature))
-                    throw new InvalidOperationException(tr("La firma del release no es válida: no se instaló nada. Se puede descargar manualmente desde su página.",
-                                                           "The release's signature is not valid: nothing was installed. It can be downloaded by hand from its page.",
-                                                           "リリースの署名が無効なため、何もインストールしませんでした。ページから手動でダウンロードできます。"));
-                var expected = HashFor(System.Text.Encoding.UTF8.GetString(sums), SetupName)
+                // The author's signature first (ReleaseSignature.cs): without a valid one nothing is run, so a release
+                // put on the page by someone else never installs itself. The setup's own signature when the release
+                // has it; else the signed hashes of an earlier release, checked before the download.
+                string badSignature = tr("La firma del release no es válida: no se instaló nada. Se puede descargar manualmente desde su página.",
+                                         "The release's signature is not valid: nothing was installed. It can be downloaded by hand from its page.",
+                                         "リリースの署名が無効なため、何もインストールしませんでした。ページから手動でダウンロードできます。");
+                string setupSignature = null, expected = null;
+                if (release.SetupSigUrl != null) setupSignature = await http.GetStringAsync(release.SetupSigUrl);
+                else
+                {
+                    var signature = await http.GetStringAsync(release.SigUrl);
+                    var sums = await http.GetByteArrayAsync(release.SumsUrl);
+                    if (!ReleaseSignature.Valid(sums, signature)) throw new InvalidOperationException(badSignature);
+                    expected = HashFor(System.Text.Encoding.UTF8.GetString(sums), SetupName)
                                ?? throw new InvalidOperationException(tr($"El release no tiene el hash de {SetupName}.", $"The release has no hash for {SetupName}.", $"リリースに {SetupName} のハッシュがありません。"));
+                }
                 using (var resp = await http.GetAsync(release.SetupUrl, HttpCompletionOption.ResponseHeadersRead))
                 {
                     resp.EnsureSuccessStatusCode();
@@ -222,7 +232,11 @@ internal static class Updates
                 // From the check of the hash until the setup has started, the file stays open for reading only:
                 // nobody can write, replace, rename or delete it in between, so what runs is what was checked.
                 held = Hold(file);
-                if (!await MatchesAsync(held, expected))
+                if (setupSignature != null)
+                {
+                    if (!await SignedAsync(held, setupSignature)) throw new InvalidOperationException(badSignature);
+                }
+                else if (!await MatchesAsync(held, expected))
                     throw new InvalidOperationException(tr("El instalador descargado no coincide con su hash: se borró sin ejecutarlo.",
                                                            "The downloaded setup does not match its hash: it was deleted without running it.", "ダウンロードしたセットアップがハッシュと一致しません。実行せずに削除しました。"));
             }
@@ -267,6 +281,15 @@ internal static class Updates
 
     /// <summary>Opens a file for reading only, letting others read it (and run it) but not write, rename or delete it.</summary>
     internal static FileStream Hold(string file) => new(file, FileMode.Open, FileAccess.Read, FileShare.Read);
+
+    /// <summary>Whether an open file carries the author's signature (read from its start; the stream stays open).</summary>
+    private static async Task<bool> SignedAsync(FileStream fs, string signature)
+    {
+        fs.Position = 0;
+        using var copy = new MemoryStream();
+        await fs.CopyToAsync(copy);
+        return ReleaseSignature.Valid(copy.ToArray(), signature);
+    }
 
     /// <summary>Whether an open file has the expected SHA-256 (read from its start; the stream stays open).</summary>
     private static async Task<bool> MatchesAsync(FileStream fs, string expected)

@@ -1,7 +1,7 @@
 Muelle
 ======
 
-Gabriel Castiglia · 28 de noviembre de 2026 · versión 2.6.1 · GPL-2.0-only
+Gabriel Castiglia · 30 de noviembre de 2026 · versión 2.6.2 · GPL-2.0-only
 
 English (README.txt) · Español · 日本語 (README.ja.txt)
 
@@ -40,9 +40,9 @@ formas de tener Muelle, y scripts\build.ps1 deja las tres en la carpeta dist:
   Muelle.exe         El programa solo; funciona sin instalar, desde cualquier carpeta.
 
 Cada versión publicada trae además este manual en PDF, en inglés, castellano y japonés
-(Muelle-manual-en.pdf, Muelle-manual-es.pdf, Muelle-manual-ja.pdf). Con el archivo SHA256SUMS.txt de
-cada versión puedes comprobar una descarga antes de usarla, en PowerShell:
-Get-FileHash muelle-setup.exe.
+(Muelle-manual-en.pdf, Muelle-manual-es.pdf, Muelle-manual-ja.pdf). Cada versión trae
+muelle-setup.exe.sig, la firma del autor del instalador, que Muelle comprueba antes de una
+actualización.
 
 El instalador abre una ventana con un menú de idioma arriba a la derecha (primero inglés, después
 castellano y japonés), y cada página cambia de idioma en el acto. Instala Muelle para todos los
@@ -243,13 +243,13 @@ novedades (la página de la versión) o Más tarde.
 
 Después de «Actualizar ahora» todo pasa solo:
 
-1.  El SHA256SUMS.txt de esa versión tiene que llevar la firma del autor (release.sig, que se
-    comprueba con dos claves que trae Muelle); una versión sin firma válida se rechaza y solo se
-    puede descargar manualmente desde su página. Después el instalador, muelle-setup.exe, se
-    descarga a %TEMP%\MuelleUpdate y se compara con ese SHA256SUMS.txt. Un archivo que no coincide
-    se borra y nunca se ejecuta. Desde esa comprobación hasta que el instalador arranca, Muelle
-    mantiene el archivo abierto solo para lectura, así nada puede cambiarlo, reemplazarlo ni
-    borrarlo entretanto.
+1.  El instalador, muelle-setup.exe, se descarga a %TEMP%\MuelleUpdate con la firma del autor
+    (muelle-setup.exe.sig, que se comprueba con dos claves que trae Muelle) y se comprueba. Un
+    archivo que la firma no valida se borra y nunca se ejecuta, y una versión sin firma válida solo
+    se puede descargar manualmente desde su página. Una versión publicada antes de la 2.6.2 se
+    comprueba por su SHA256SUMS.txt, que tiene que llevar la firma del autor (release.sig). Desde
+    esa comprobación hasta que el instalador arranca, Muelle mantiene el archivo abierto solo para
+    lectura, así nada puede cambiarlo, reemplazarlo ni borrarlo entretanto.
 2.  Muelle anota cómo se lo abrió y se cierra.
 3.  El instalador instala en silencio, con el idioma elegido al instalar Muelle; Windows pide
     permiso de administrador, como en cualquier instalación. Espera a que Muelle se haya cerrado, y
@@ -314,8 +314,8 @@ Con el SDK de .NET 10 <https://dotnet.microsoft.com/download> instalado:
 El primer comando compila el programa. El segundo genera todo en dist: el Muelle.exe suelto,
 muelle.msi y muelle-setup.exe, y muestra sus hashes SHA-256 sin escribir ningún archivo de hashes
 (las sumas y la firma de una versión se publican aparte); el WiX Toolset 5 se descarga
-automáticamente como paquete NuGet. Cada versión publicada tiene que llevar muelle-setup.exe,
-SHA256SUMS.txt y release.sig con esos nombres, porque las actualizaciones los buscan.
+automáticamente como paquete NuGet. Cada versión publicada tiene que llevar muelle-setup.exe y
+muelle-setup.exe.sig con esos nombres, porque las actualizaciones los buscan.
 
 Muelle.exe --self-test <registro> revisa el archivo de configuración, las pilas, los iconos por
 pantalla, el bloqueo en Configuración, lo que ven los lectores de pantalla del dock y de los
@@ -324,9 +324,9 @@ las funciones de actualización (comparación de versiones, hashes, la firma, el
 mientras arranca, la línea de comandos del instalador), y escribe una línea por prueba en el
 registro; su código de salida es el número de fallos. Trabaja sobre una carpeta de configuración
 descartable en %TEMP% que borra al final, no muestra ventanas y no toca un Muelle abierto. Con
---online además descarga el instalador de la última versión y lo compara con su SHA256SUMS.txt y su
-firma, sin ejecutarlo. La versión se fija en un solo lugar, src\Muelle\Muelle.csproj, y los
-instaladores y la ventana Acerca de la leen de ahí.
+--online además descarga el instalador de la última versión y lo comprueba con su firma, sin
+ejecutarlo. La versión se fija en un solo lugar, src\Muelle\Muelle.csproj, y los instaladores y la
+ventana Acerca de la leen de ahí.
 
 scripts\screenshots.ps1 genera las imágenes de docs\images con aplicaciones de ejemplo (desde una
 sesión de escritorio: por SSH la imagen del dock sale vacía), y scripts/manual.sh (con pandoc y

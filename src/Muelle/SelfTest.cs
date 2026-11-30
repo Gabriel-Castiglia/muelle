@@ -520,6 +520,12 @@ internal static class SelfTest
               && !ReleaseSignature.Valid(changed, pcSig) && !ReleaseSignature.Valid(changed, macSig)
               && !ReleaseSignature.Valid(signed, "") && !ReleaseSignature.Valid(signed, null) && !ReleaseSignature.Valid(signed, "not base64!"));
         Check("a release without hashes cannot install itself", !Updates.Parse("""{ "tag_name": "v9", "assets": [] }""").CanInstall);
+        var signedSetup = Updates.Parse("""
+            { "tag_name": "v9", "assets": [ { "name": "muelle-setup.exe.sig", "browser_download_url": "https://example.com/ssig" },
+                                            { "name": "muelle-setup.exe", "browser_download_url": "https://example.com/setup" } ] }
+            """);
+        Check("from 2.6.2 the setup's own signature is enough", signedSetup.CanInstall && signedSetup.SetupSigUrl == "https://example.com/ssig"
+              && signedSetup.SumsUrl == null);
 
         Check("the startup task is looked for without errors", Record(() => DockConfig.StartupTask()));
 
@@ -568,8 +574,8 @@ internal static class SelfTest
     {
         var latest = Updates.LatestAsync().GetAwaiter().GetResult();
         Line($"  (latest release on GitHub: {latest.Tag})");
-        Check("GitHub names the latest release, with its setup, hashes and signature", latest.Tag.Length > 0 && latest.CanInstall);
-        if (!latest.CanInstall) return;
+        Check("GitHub names the latest release, with its setup and a signature", latest.Tag.Length > 0 && latest.CanInstall);
+        if (latest.SumsUrl == null || latest.SigUrl == null) return;   // a release with only the setup's own signature
         using var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromMinutes(5) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("Muelle/" + Updates.Current);
         Check("its SHA256SUMS.txt carries a valid signature of the author", ReleaseSignature.Valid(

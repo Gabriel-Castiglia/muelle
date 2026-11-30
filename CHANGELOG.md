@@ -4,6 +4,12 @@ All notable changes to Muelle. Versions follow [semantic versioning](https://sem
 
 English · [Español](CHANGELOG.es.md) · [日本語](CHANGELOG.ja.md)
 
+## 2.6.2 - 2026-11-30
+### Changed
+
+- **Updates check the setup's own signature** (`muelle-setup.exe.sig`, by one of the author's two keys). A release
+  without it is still checked as before, through its signed `SHA256SUMS.txt`.
+
 ## 2.6.1 - 2026-11-28
 ### Fixed
 
