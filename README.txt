@@ -20,7 +20,8 @@ install themselves. "Muelle" is the Spanish word for a dock, the place where shi
 Requirements
 ------------
 
-- Windows 11, or Windows 10 version 1803 or later, on an x64 processor (64-bit Intel or AMD).
+- Made for Windows 11, and Windows 10 version 1803 or later, on an x64 processor (64-bit Intel or
+  AMD); tested on Windows 11.
 
 Nothing else has to be installed. Muelle carries its own .NET runtime, and the setup window runs on
 the .NET Framework that Windows already includes.
@@ -224,7 +225,7 @@ its window to the front or opens the stack).
 New versions
 ------------
 
-Once a day, Muelle asks GitHub for its latest release; "Check for updates", in About Muelle…
+Once a day, Muelle asks GitHub for its latest release; "Check for updates", in About Muelle
 (Settings → About…), asks at any time. If there is a newer version, a small window asks one
 question: Update now, What is new (the release page) or Later.
 

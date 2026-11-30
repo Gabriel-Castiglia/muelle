@@ -21,7 +21,8 @@ nuevas se instalan solas.
 Requisitos
 ----------
 
-- Windows 11, o Windows 10 versión 1803 o posterior, en un procesador x64 (Intel o AMD de 64 bits).
+- Hecho para Windows 11, y Windows 10 versión 1803 o posterior, en un procesador x64 (Intel o AMD de
+  64 bits); probado en Windows 11.
 
 No hace falta instalar nada más. Muelle lleva su propio .NET, y la ventana de instalación usa el
 .NET Framework que ya trae Windows.

@@ -23,7 +23,8 @@ puede tener sus propios iconos, y las versiones nuevas se instalan solas.
 
 ## Requisitos
 
-- Windows 11, o Windows 10 versión 1803 o posterior, en un procesador x64 (Intel o AMD de 64 bits).
+- Hecho para Windows 11, y Windows 10 versión 1803 o posterior, en un procesador x64 (Intel o AMD de 64 bits);
+  probado en Windows 11.
 
 No hace falta instalar nada más. Muelle lleva su propio .NET, y la ventana de instalación usa el .NET
 Framework que ya trae Windows.
@@ -202,7 +203,13 @@ Muelle puede ser claro, oscuro o seguir lo que Windows tiene elegido para las ap
 ser de vidrio claro esmerilado o de vidrio oscuro, y las ventanas de configuración, Acerca de y aviso de
 versión nueva lo siguen, barra de título incluida. La apariencia se elige en Configuración → Apariencia.
 
+![El dock, oscuro](docs/images/dock-dark-es.png)
+
 ![La ventana de configuración, oscura](docs/images/settings-dark-es.png)
+
+![Una pila abierta, oscura](docs/images/stack-dark-es.png)
+
+![Acerca de Muelle, oscuro](docs/images/about-dark-es.png)
 
 Hay doce colores: Azul (el predeterminado), Dorado, Morado, Celeste, Naranja, Rojo, Amarillo, Verde, Verde
 azulado, Rosa, Negro y Blanco. El elegido pinta el punto de las aplicaciones abiertas, los interruptores, los

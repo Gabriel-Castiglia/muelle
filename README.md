@@ -23,7 +23,8 @@ word for a dock, the place where ships moor.
 
 ## Requirements
 
-- Windows 11, or Windows 10 version 1803 or later, on an x64 processor (64-bit Intel or AMD).
+- Made for Windows 11, and Windows 10 version 1803 or later, on an x64 processor (64-bit Intel or AMD); tested on
+  Windows 11.
 
 Nothing else has to be installed. Muelle carries its own .NET runtime, and the setup window runs on
 the .NET Framework that Windows already includes.
@@ -197,7 +198,13 @@ Colours), and changes at once when Windows changes. The dock turns into frosted 
 and the settings, About and update windows follow, title bar included. The appearance is chosen in
 Settings → Appearance.
 
+![The dock, dark](docs/images/dock-dark-en.png)
+
 ![The settings window, dark](docs/images/settings-dark-en.png)
+
+![An open stack, dark](docs/images/stack-dark-en.png)
+
+![About Muelle, dark](docs/images/about-dark-en.png)
 
 There are twelve colours: Blue (the default), Gold, Purple, Sky blue, Orange, Red, Yellow, Green, Teal, Pink,
 Black and White. The one chosen colours the dot under open apps, the switches, sliders and
@@ -221,7 +228,7 @@ action is the same as a click (it opens the app, brings its window to the front 
 
 ## New versions
 
-Once a day, Muelle asks GitHub for its latest release; "Check for updates", in About Muelle… (Settings →
+Once a day, Muelle asks GitHub for its latest release; "Check for updates", in About Muelle (Settings →
 About…), asks at any time. If there is a newer version, a small window asks one question: Update now, What
 is new (the release page) or Later.
 

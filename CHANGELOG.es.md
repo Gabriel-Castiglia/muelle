@@ -14,13 +14,14 @@ mayor.menor.parche.
 ## 2.6.1 - 2026-11-28
 ### Corregido
 
-- Con el dock en un costado de la pantalla y «Reservar su franja de pantalla» activado, los íconos del escritorio y las ventanas
-  maximizadas se corrían unos píxeles cada vez que se abría o se cerraba una app. Cuando los íconos no entran a lo largo
-  del borde se achican, y la franja reservada se angostaba con ellos, así que Windows reacomodaba el escritorio. Ahora la
-  franja conserva el grosor del tamaño de ícono elegido y los íconos más chicos van centrados en ella.
-- El Explorador de archivos anclado aparecía otra vez como un segundo ícono, sin anclar, cuando había una carpeta abierta,
-  y el suyo no mostraba el punto de app abierta. Las ventanas del Explorador no llevan el identificador de su acceso
-  (Windows se lo pone al proceso entero); ahora el dock se lo asigna.
+- Con el dock en un costado de la pantalla y «Reservar su franja de pantalla» activado, los íconos del escritorio y
+  las ventanas maximizadas se corrían unos píxeles cada vez que se abría o se cerraba una app. Cuando los íconos no
+  entran a lo largo del borde se achican, y la franja reservada se angostaba con ellos, así que Windows reacomodaba
+  el escritorio. Ahora la franja conserva el grosor del tamaño de ícono elegido y los íconos más chicos van centrados
+  en ella.
+- El Explorador de archivos anclado aparecía otra vez como un segundo ícono, sin anclar, cuando había una carpeta
+  abierta, y el suyo no mostraba el punto de app abierta. Las ventanas del Explorador no llevan el identificador de
+  su acceso (Windows se lo pone al proceso entero); ahora el dock se lo asigna.
 
 ## 2.6.0 - 2026-11-27
 ### Corregido
@@ -33,10 +34,10 @@ mayor.menor.parche.
 - Si se cierra la ventana de actualización mientras se descarga la versión nueva y después la actualización falla, el
   mensaje de error aparece igual (se perdía), y una descarga interrumpida ya no queda en `%TEMP%\MuelleUpdate`.
 - **Con «Bloquear dock» activo, la configuración seguía cambiando los iconos**: Agregar…, Nueva pila…, Editar pila…,
-  Quitar, Subir y Bajar funcionaban igual. Ahora aparecen atenuados mientras el dock está bloqueado, con una información sobre
-  herramientas que explica el motivo (las líneas atenuadas del menú del dock tienen la misma), y siguen al bloqueo en
-  el acto cuando se cambia desde el menú del dock con la ventana abierta. Editar pila… también aparece atenuado en el
-  menú del dock, y el doble clic en la lista ya no abre el editor de pilas.
+  Quitar, Subir y Bajar funcionaban igual. Ahora aparecen atenuados mientras el dock está bloqueado, con una
+  información sobre herramientas que explica el motivo (las líneas atenuadas del menú del dock tienen la misma), y
+  siguen al bloqueo en el acto cuando se cambia desde el menú del dock con la ventana abierta. Editar pila… también
+  aparece atenuado en el menú del dock, y el doble clic en la lista ya no abre el editor de pilas.
 - Editar una pila con el editor abierto para otra lo cerraba sin avisar, y sus cambios se perdían. Ahora la misma
   pila trae su editor al frente, y otra pila pregunta antes si quieres descartar los cambios.
 - Activar o desactivar «Iniciar Muelle al encender Windows» ya no bloquea la ventana de configuración mientras
@@ -71,11 +72,11 @@ mayor.menor.parche.
 
 ### Corregido
 
-- **El instalador vuelve a abrir Muelle cuando lo cerró para instalar encima**: ejecutar `muelle-setup.exe` manualmente con
-  el dock abierto lo dejaba cerrado al terminar. Ahora un Muelle de la misma sesión que el instalador cerró vuelve
-  cuando el instalador termina (nunca después de desinstalar). Un instalador abierto como administrador lo arranca por
-  medio del Explorador, así el dock no se ejecuta como administrador y sigue aceptando archivos arrastrados desde el
-  Explorador.
+- **El instalador vuelve a abrir Muelle cuando lo cerró para instalar encima**: ejecutar `muelle-setup.exe`
+  manualmente con el dock abierto lo dejaba cerrado al terminar. Ahora un Muelle de la misma sesión que el instalador
+  cerró vuelve cuando el instalador termina (nunca después de desinstalar). Un instalador abierto como administrador
+  lo arranca por medio del Explorador, así el dock no se ejecuta como administrador y sigue aceptando archivos
+  arrastrados desde el Explorador.
 
 ## 2.5.1 - 2026-11-26
 
@@ -112,10 +113,10 @@ mayor.menor.parche.
 
 ### Agregado
 
-- «Iniciar Muelle al encender Windows» reconoce una tarea del Programador de tareas creada manualmente que arranca Muelle
-  (`\Muelle (inicio de sesion)` o `\Muelle`): la casilla la muestra, desmarcarla deshabilita la tarea y marcarla la
-  vuelve a habilitar, y no se agrega además la clave Run, así Muelle nunca arranca dos veces. La tarea se busca fuera
-  del hilo de la interfaz, así el dock no arranca más tarde.
+- «Iniciar Muelle al encender Windows» reconoce una tarea del Programador de tareas creada manualmente que arranca
+  Muelle (`\Muelle (inicio de sesion)` o `\Muelle`): la casilla la muestra, desmarcarla deshabilita la tarea y
+  marcarla la vuelve a habilitar, y no se agrega además la clave Run, así Muelle nunca arranca dos veces. La tarea se
+  busca fuera del hilo de la interfaz, así el dock no arranca más tarde.
 - README y manual en PDF en japonés (`README.ja.md`, `docs/Muelle-manual-ja.pdf`), con imágenes de las ventanas en
   japonés; el instalador pone `README.ja.txt` junto a los otros README. Al armar los manuales se comprueba también la
   versión que figura bajo el título del README en japonés.
@@ -135,9 +136,9 @@ mayor.menor.parche.
 - **Actualizaciones firmadas por el autor**: el `SHA256SUMS.txt` de una versión ahora tiene que llevar la firma del
   autor (`release.sig`, ECDSA P-256, comprobada con dos claves que trae Muelle) antes de que se descargue el instalador.
   Antes, el instalador solo se comparaba con hashes que venían de la misma página, así que una versión puesta ahí
-  por otra persona se habría instalado sola. Una versión sin firma válida se ofrece como página, para descargarla manualmente.
-  Cualquiera puede seguir descargando, instalando y compartiendo Muelle como antes. Muelle 2.4.1 y anteriores instalan
-  esta como siempre.
+  por otra persona se habría instalado sola. Una versión sin firma válida se ofrece como página, para descargarla
+  manualmente. Cualquiera puede seguir descargando, instalando y compartiendo Muelle como antes. Muelle 2.4.1 y
+  anteriores instalan esta como siempre.
 
 ### Corregido
 
